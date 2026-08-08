@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voces Libres</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+                <span>Voces Libres</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-section="home">🏠 Inicio</a></li>
+                <li><a href="#explore" data-section="explore">🔍 Explorar</a></li>
+                <li><a href="#create" data-section="create">✏️ Crear</a></li>
+                <li><a href="#profile" data-section="profile">👤 Perfil</a></li>
+                <li><a href="#contact" data-section="contact">📧 Contacto</a></li>
+            </ul>
+            <div id="user-info" class="user-info hidden" style="color: #FF6B00;">
+            <span id="greeting-name" class="greeting">¡Hola, Nombre!</span>
+            <button id="logout-btn" class="btn-logout">Cerrar sesión</button>
+        </div>
+        </div>
+    </nav>
+
+    <div id="content" class="content">
+        <!-- Welcome Screen -->
+        <section id="welcome" class="welcome active">
+            <div class="welcome-container">
+                <div class="logo-big">📖</div>
+                <h1 class="welcome-title">Voces Libres</h1>
+                <p class="welcome-subtitle">Tu refugio creativo donde las palabras cobran vida</p>
+                <p class="welcome-description">Comparte tus poemas, historias y versos en un espacio seguro diseñado para la expresión libre y auténtica</p>
+                <button class="btn-primary btn-start">Comenzar →</button>
+                <p class="welcome-footer">✨ Un espacio de confianza, creatividad y libertad</p>
+            </div>
+        </section>
+
+        <!-- Login/Register -->
+        <section id="login" class="auth hidden">
+            <div class="auth-container">
+                <div class="logo-medium">📖</div>
+                <div id="loginFormContainer">
+                    <h2>Bienvenido de nuevo</h2>
+                    <p class="auth-subtitle">Inicia sesión para continuar tu viaje creativo</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Correo electrónico</label>
+                            <input type="email" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <div class="password-input">
+                                <input type="password" placeholder="••••••••" required>
+                                <span class="toggle-password">👁️</span>
+                            </div>
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                        <button type="submit" class="btn-primary">Iniciar sesión</button>
+                        <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate</a></p>
+                    </form>
+                </div>
+
+                <div id="registerFormContainer" class="hidden">
+                    <h2>Únete a Voces Libres</h2>
+                    <p class="auth-subtitle">Crea tu cuenta y comienza a expresarte</p>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Tu nombre</label>
+                            <input type="text" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Correo electrónico</label>
+                            <input type="email" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox" required> Acepto los términos y condiciones y la política de privacidad
+                        </label>
+                        <button type="submit" class="btn-primary">Registrarse</button>
+                        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia sesión</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home -->
+        <section id="home" class="home hidden">
+            <div class="home-hero">
+                <div class="badge">✨ Espacio creativo y seguro</div>
+                <h1>Tu refugio creativo</h1>
+                <p class="hero-description">Un espacio donde tus palabras cobran vida. Comparte tus poemas, historias, versos y todo aquello que nace de tu corazón.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-write">✏️ Comenzar a escribir</button>
+                    <button class="btn-secondary btn-explore">Explorar publicaciones →</button>
+                </div>
+            </div>
+            
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-number">10,000+</div>
+                    <div class="metric-label">Escritores activos</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📚</div>
+                    <div class="metric-number">50,000+</div>
+                    <div class="metric-label">Publicaciones</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🏆</div>
+                    <div class="metric-number">100+</div>
+                    <div class="metric-label">Concursos mensuales</div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="🔍 Buscar poemas, historias, autores...">
+            </div>
+        </section>
+
+        <!-- Explore -->
+        <section id="explore" class="explore hidden">
+            <div class="explore-header">
+                <div>
+                    <h1>Publicaciones destacadas</h1>
+                    <p class="section-subtitle">Descubre las mejores historias de nuestra comunidad</p>
+                </div>
+                <a href="#" class="view-all">Ver todas →</a>
+            </div>|
+            
+            <div class="tabs">
+                <button class="tab active" data-tab="recent">🔥 Recientes</button>
+                <button class="tab" data-tab="popular">⭐ Popular</button>
+                <button class="tab" data-tab="following">👥 Siguiendo</button>
+            </div>
+            
+            <div class="posts" id="postsContainer"></div>
+        </section>
+
+        <!-- Crear -->
+        <section id="create" class="create hidden">
+            <div class="create-container">
+                <div class="create-header">
+                    <div class="create-icon">✏️</div>
+                    <div>
+                        <h1>Crear nueva publicación</h1>
+                        <p class="section-subtitle">Deja que tu creatividad fluya</p>
+                    </div>
+                </div>
+                
+                <form id="postForm">
+                    <div class="form-group">
+                        <label>Título de tu obra</label>
+                        <input type="text" placeholder="Dale un título memorable a tu creación..." required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de contenido</label>
+                            <select required>
+                                <option value="">Selecciona...</option>
+                                <option value="Poema">Poema</option>
+                                <option value="Cuento">Cuento</option>
+                                <option value="Historia">Historia</option>
+                                <option value="Novela corta">Novela corta</option>
+                                <option value="Poesía">Poesía</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Etiquetas</label>
+                            <input type="text" placeholder="amor, vida, esperanza..." required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tu creación</label>
+                        <textarea placeholder="Deja que tus palabras fluyan libremente. Este es tu espacio seguro para expresarte..." required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">📤 Publicar</button>
+                        <button type="button" class="btn-secondary" onclick="saveDraft()">💾 Guardar borrador</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Perfil -->
+        <section id="profile" class="profile hidden">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <span id="profileInitial">U</span>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Usuario</h2>
+                        <p id="profileBio">Escritor apasionado | Amante de la poesía y las historias que tocan el corazón | Soñador empedernido</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <strong id="userPosts">0</strong>
+                                <span>Publicaciones</span>
+                            </div>
+                            <div class="stat">
+                                <strong>1,234</strong>
+                                <span>Seguidores</span>
+                            </div>
+                            <div class="stat">
+                                <strong>567</strong>
+                                <span>Siguiendo</span>
+                            </div>
+                            <div class="stat">
+                                <strong id="userLikes">10</strong>
+                                <span>Me gusta</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button class="btn-secondary">Seguir</button>
+                            <button class="btn-secondary">Mensaje</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Publicaciones recientes</h3>
+                <div class="user-posts" id="userPostsContainer">
+                    <p class="empty-state">Aún no has publicado nada. ¡Comienza a escribir!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contact" class="contact hidden">
+            <div class="contact-container">
+                <h1>Contáctanos</h1>
+                <p class="section-subtitle">Estamos aquí para escucharte</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Tu nombre</label>
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Asunto</label>
+                        <input type="text" placeholder="¿En qué podemos ayudarte?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea placeholder="Cuéntanos lo que necesites..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar mensaje</button>
+                </form>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>📧 Email</strong>
+                        <p>contact@voceslibres.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>⏰ Soporte</strong>
+                        <p>Lun - Vie, 9:00 - 18:00</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>🌐 Síguenos</strong>
+                        <p>Únete a nuestra comunidad en redes sociales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== MODALES PARA CRUD (NUEVO) ========== -->
+    
+    <!-- Modal de Edición -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeEditModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Editar Publicación</h2>
+                <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editPostForm">
+                <input type="hidden" id="editPostId">
+                
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="editTitle" placeholder="Título de tu obra..." required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo de contenido</label>
+                        <select id="editType" required>
+                            <option value="">Selecciona...</option>
+                            <option value="Poema">Poema</option>
+                            <option value="Cuento">Cuento</option>
+                            <option value="Historia">Historia</option>
+                            <option value="Novela corta">Novela corta</option>
+                            <option value="Poesía">Poesía</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Etiquetas</label>
+                        <input type="text" id="editTags" placeholder="amor, vida, esperanza..." required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Contenido</label>
+                    <textarea id="editContent" placeholder="Tu creación..." required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">💾 Guardar Cambios</button>
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación de Eliminación -->
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeDeleteModal()"></div>
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>🗑️ Eliminar Publicación</h2>
+                <span class="close-modal" onclick="closeDeleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar esta publicación?</p>
+                <p class="warning-text">⚠️ Esta acción no se puede deshacer.</p>
+                <p class="post-title-preview" id="deletePostTitle"></p>
+            </div>
+            <div class="form-actions">
+                <button class="btn-danger" onclick="confirmDelete()">🗑️ Eliminar</button>
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
